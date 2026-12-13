@@ -1,9 +1,10 @@
 """
 Client SOAP générique pour Sage X3 via CAdxWebServiceXmlCC.
-WSDL : http://192.168.254.131:8124/soap-wsdl/syracuse/collaboration/syracuse/CAdxWebServiceXmlCC?wsdl
+WSDL: configured using SAGE_X3_URL
 """
 
 import logging
+import os
 import xml.etree.ElementTree as ET
 from typing import Any, Dict, List, Optional
 
@@ -18,14 +19,16 @@ logger = logging.getLogger("erp_copilot.soap")
 class SageX3SoapClient:
     def __init__(
         self,
-        base_url: str = "http://192.168.254.131:8124",
-        username: str = "admin",
-        password: str = "admin",
+        base_url: str = "",
+        username: str = "",
+        password: str = "",
         timeout: int = 30
     ):
-        self.base_url = base_url.rstrip("/")
-        self.username = username
-        self.password = password
+        self.base_url = (base_url or os.getenv("SAGE_X3_URL", "")).rstrip("/")
+        self.username = username or os.getenv("SAGE_USER", "")
+        self.password = password or os.getenv("SAGE_PASSWORD", "")
+        if not (self.base_url and self.username and self.password):
+            raise ValueError("Configure SAGE_X3_URL, SAGE_USER and SAGE_PASSWORD for an authorized test environment.")
         self.timeout = timeout
 
         self.wsdl_url = (

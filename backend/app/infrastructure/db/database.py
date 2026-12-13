@@ -1,20 +1,23 @@
+"""SQLAlchemy connection using environment-based, local-only configuration."""
+import os
 from sqlalchemy import create_engine
-from sqlalchemy.ext.declarative import declarative_base
-from sqlalchemy.orm import sessionmaker
-import urllib.parse
-import urllib.parse
-from sqlalchemy import create_engine
-from sqlalchemy.ext.declarative import declarative_base
-from sqlalchemy.orm import sessionmaker
+from sqlalchemy.engine import URL
+from sqlalchemy.orm import declarative_base, sessionmaker
 
-# On protège le point pour éviter les erreurs de parsing d'URL
-safe_password = urllib.parse.quote_plus("ID.boutha")
+try:
+    from dotenv import load_dotenv
+    load_dotenv()
+except ImportError:
+    pass
 
-DATABASE_URL = f"postgresql://Bothayna04:{safe_password}@127.0.0.1:5432/erp_copilot"
-engine = create_engine(DATABASE_URL)
-SessionLocal = sessionmaker(autocommit=False, autoflush=False, bind=engine)
-Base = declarative_base()
-
+DATABASE_URL = URL.create(
+    "postgresql",
+    username=os.getenv("DB_USER", "erp_copilot"),
+    password=os.getenv("DB_PASSWORD", ""),
+    host=os.getenv("DB_HOST", "127.0.0.1"),
+    port=int(os.getenv("DB_PORT", "5432")),
+    database=os.getenv("DB_NAME", "erp_copilot"),
+)
 engine = create_engine(DATABASE_URL)
 SessionLocal = sessionmaker(autocommit=False, autoflush=False, bind=engine)
 Base = declarative_base()

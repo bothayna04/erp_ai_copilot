@@ -29,3 +29,17 @@ chroma/
 # OS
 .DS_Store
 Thumbs.db
+!.env.example
+
+# Private/derived ERP data — never commit
+backend/chroma_db/
+backend/rag_index_state.json
+backend/static/
+backend/sample_WS*.xml
+docs/*.pdf
+docs/*.csv
+docs/*.xlsx
+*.sqlite
+*.sqlite3
+*.dump
+*.pickle

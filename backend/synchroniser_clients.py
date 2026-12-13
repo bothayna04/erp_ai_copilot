@@ -1,26 +1,25 @@
 import json
+import os
 import requests
 import psycopg2
 from requests.auth import HTTPBasicAuth
 
 # ─── 1. CONFIGURATION DES ACCÈS ───
 # URL corrigée : representation= est OBLIGATOIRE pour une requête de liste
-SAGE_X3_URL = (
-     "http://192.168.254.131:8124/sdata/x3/erp/SEED/BPCUSTOMER?representation=BPCUSTOMER.$query&count=170"
-)
-
-SAGE_USER = "admin"
-SAGE_PASSWORD = "admin"  # Mets le vrai mot de passe de ton admin Sage X3
-
+SAGE_X3_URL = os.getenv("SAGE_CLIENT_LIST_URL", "")
+SAGE_USER = os.getenv("SAGE_USER", "")
+SAGE_PASSWORD = os.getenv("SAGE_PASSWORD", "")
 DB_CONFIG = {
-    "host": "localhost",
-    "port": "5432",
-    "database": "erp_copilot",
-    "user": "Bothayna04",
-    "password": "ID.boutha"
+    "host": os.getenv("DB_HOST", "127.0.0.1"),
+    "port": os.getenv("DB_PORT", "5432"),
+    "database": os.getenv("DB_NAME", "erp_copilot"),
+    "user": os.getenv("DB_USER", "erp_copilot"),
+    "password": os.getenv("DB_PASSWORD", ""),
 }
 
 def synchroniser_clients():
+    if not (SAGE_X3_URL and SAGE_USER and SAGE_PASSWORD and DB_CONFIG['password']):
+        raise RuntimeError('Configure authorized test endpoints and credentials before running synchronization.')
     print("=== 🚀 Lancement de la Synchronisation Sage X3 ➔ PostgreSQL ===")
     
     # ─── 2. EXTRACTION DEPUIS SAGE X3 ───

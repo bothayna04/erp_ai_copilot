@@ -2,11 +2,11 @@ services:
   postgres:
     image: postgres:16
     environment:
-      POSTGRES_USER: Bothayna04
-      POSTGRES_PASSWORD: ID.boutha
-      POSTGRES_DB: erp_copilot
+      POSTGRES_USER: ${DB_USER:-erp_copilot}
+      POSTGRES_PASSWORD: ${DB_PASSWORD:?Set a new local development password}
+      POSTGRES_DB: ${DB_NAME:-erp_copilot}
     ports:
-      - "5432:5432"
+      - "127.0.0.1:5432:5432"
     volumes:
       - pgdata:/var/lib/postgresql/data
 volumes:

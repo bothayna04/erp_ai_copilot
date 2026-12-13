@@ -10,11 +10,11 @@ import logging
 logger = logging.getLogger("erp_copilot.db")
 
 DB_CONFIG = {
-    "host": os.getenv("DB_HOST", "localhost"),
+    "host": os.getenv("DB_HOST", "127.0.0.1"),
     "port": os.getenv("DB_PORT", "5432"),
     "database": os.getenv("DB_NAME", "erp_copilot"),
-    "user": os.getenv("DB_USER", "Bothayna04"),
-    "password": os.getenv("DB_PASSWORD", "ID.boutha")
+    "user": os.getenv("DB_USER", "erp_copilot"),
+    "password": os.getenv("DB_PASSWORD", "")
 }
 
 SQL_BLACKLIST = [

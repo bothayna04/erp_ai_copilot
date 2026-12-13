@@ -26,9 +26,9 @@ def _get_client() -> SageX3SoapClient:
     """Cree (une seule fois) le client SOAP partage."""
     global _soap_client
     if _soap_client is None:
-        base_url = os.getenv("SAGE_X3_URL", "http://192.168.254.131:8124")
-        username = os.getenv("SAGE_USER", "admin")
-        password = os.getenv("SAGE_PASSWORD", "admin")
+        base_url = os.getenv("SAGE_X3_URL", "")
+        username = os.getenv("SAGE_USER", "")
+        password = os.getenv("SAGE_PASSWORD", "")
         logger.info("Initialisation du client SOAP Sage X3...")
         _soap_client = SageX3SoapClient(
             base_url=base_url,

@@ -14,9 +14,9 @@ from app.infrastructure.soap.sage_soap_client import SageX3SoapClient
 WS_LIST = ["WSART", "WSCONT", "WSSTOCK", "WSSIH"]
 
 client = SageX3SoapClient(
-    base_url=os.getenv("SAGE_X3_URL", "http://192.168.254.131:8124"),
-    username=os.getenv("SAGE_USER", "admin"),
-    password=os.getenv("SAGE_PASSWORD", "admin"),
+    base_url=os.getenv("SAGE_X3_URL", ""),
+    username=os.getenv("SAGE_USER", ""),
+    password=os.getenv("SAGE_PASSWORD", ""),
 )
 
 for ws in WS_LIST:

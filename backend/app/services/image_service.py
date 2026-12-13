@@ -47,10 +47,10 @@ CACHE_DIR = os.path.join(STATIC_DIR, "cache", "images")
 STATIC_URL_PREFIX = "/static"
 
 # ---- Connexion Sage X3 -------------------------------------------------
-SAGE_BASE_URL = os.getenv("SAGE_X3_URL", "http://192.168.254.131:8124").rstrip("/")
-SAGE_FOLDER = os.getenv("SAGE_FOLDER", "SEED")
-SAGE_USER = os.getenv("SAGE_USER", "admin")
-SAGE_PASSWORD = os.getenv("SAGE_PASSWORD", "admin")
+SAGE_BASE_URL = os.getenv("SAGE_X3_URL", "").rstrip("/")
+SAGE_FOLDER = os.getenv("SAGE_FOLDER", "")
+SAGE_USER = os.getenv("SAGE_USER", "")
+SAGE_PASSWORD = os.getenv("SAGE_PASSWORD", "")
 
 # Delai court : l'image ne doit jamais bloquer la reponse du Copilot
 IMAGE_TIMEOUT = int(os.getenv("SAGE_IMAGE_TIMEOUT", "12"))
@@ -62,7 +62,7 @@ CACHE_HOURS = int(os.getenv("SAGE_IMAGE_CACHE_HOURS", "24"))
 FORCED_REPRESENTATION = os.getenv("SAGE_IMAGE_REPRESENTATION", "").strip()
 
 # Recuperation d'images activable / desactivable
-ENABLED = os.getenv("SAGE_IMAGES_ENABLED", "true").lower() in ("1", "true", "yes")
+ENABLED = os.getenv("SAGE_IMAGES_ENABLED", "false").lower() in ("1", "true", "yes")
 
 # ---- Detection du format ----------------------------------------------
 MAGIC_NUMBERS: List[Tuple[bytes, str, str]] = [

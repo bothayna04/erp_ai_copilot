@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="310" viewBox="0 0 1200 310" role="img" aria-labelledby="title desc">
+<title id="title">ERP AI Copilot — Conversational Intelligence for Sage X3</title><desc id="desc">Pastel engineering portfolio banner representing an AI orchestrator connected to SQL, SOAP and document retrieval.</desc>
+<defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#F9E3EB"/><stop offset=".53" stop-color="#E8DDF7"/><stop offset="1" stop-color="#D9F0E5"/></linearGradient><pattern id="grid" width="36" height="36" patternUnits="userSpaceOnUse"><path d="M36 0H0V36" fill="none" stroke="#8875A0" stroke-opacity=".09"/></pattern></defs>
+<rect width="1200" height="310" rx="18" fill="url(#bg)"/><rect width="1200" height="310" rx="18" fill="url(#grid)"/>
+<rect x="60" y="48" width="6" height="214" rx="3" fill="#B781A4"/>
+<text x="91" y="84" fill="#795779" font-family="Arial,Helvetica,sans-serif" font-size="17" font-weight="700" letter-spacing="3">ENGINEERING PORTFOLIO · S2M INTERNSHIP</text>
+<text x="88" y="157" fill="#43304F" font-family="Arial,Helvetica,sans-serif" font-size="63" font-weight="700">ERP AI Copilot</text>
+<text x="94" y="199" fill="#5F4E72" font-family="Arial,Helvetica,sans-serif" font-size="25">Conversational ERP intelligence · S2M</text>
+<text x="94" y="244" fill="#795779" font-family="Arial,Helvetica,sans-serif" font-size="18" letter-spacing="1.5">PYTHON  /  SQL  /  RAG  /  ERP INTEGRATION</text>
+<circle cx="982" cy="155" r="130" fill="none" stroke="#AD90B9" stroke-opacity=".2" stroke-width="2"/><circle cx="982" cy="155" r="96" fill="none" stroke="#AD90B9" stroke-opacity=".25" stroke-width="2"/>
+<g stroke="#9B7DB0" stroke-width="3" fill="none"><path d="M855 155H910M980 155H1016M1016 155V69H1063M1016 155H1063M1016 155V241H1063"/><path d="M970 90V114M970 196V220" stroke-dasharray="5 6"/></g>
+<rect x="804" y="125" width="65" height="60" rx="14" fill="#F9E3EA" stroke="#A98BB4" stroke-width="2"/>
+<path d="M821 141h31v20h-15l-11 8v-8h-5z" fill="none" stroke="#775D86" stroke-width="2.6" stroke-linejoin="round"/>
+<rect x="910" y="113" width="84" height="84" rx="21" fill="#E1D1F3" stroke="#A98BB4" stroke-width="2"/>
+<text x="952" y="165" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="28" fill="#674D7C" font-weight="700">AI</text>
+<g stroke="#A98BB4" stroke-width="2"><rect x="1063" y="45" width="83" height="48" rx="12" fill="#DDF2E8"/><rect x="1063" y="131" width="83" height="48" rx="12" fill="#F9E3EC"/><rect x="1063" y="217" width="83" height="48" rx="12" fill="#E4D7F5"/></g>
+<g font-family="Arial,Helvetica,sans-serif" font-size="17" fill="#674D7C" font-weight="700" text-anchor="middle"><text x="1104" y="75">SQL</text><text x="1104" y="161">SOAP</text><text x="1104" y="247">RAG</text></g>
+<path d="M1137 22v14m-7-7h14M790 207v16m-8-8h16" stroke="#BA8AAD" stroke-width="2.5" stroke-linecap="round"/>
+</svg>

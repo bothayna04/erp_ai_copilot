@@ -105,12 +105,12 @@ def main():
 
     titre("CONNEXION SOAP")
     client = SageX3SoapClient(
-        base_url=os.getenv("SAGE_X3_URL", "http://192.168.254.131:8124"),
-        username=os.getenv("SAGE_USER", "admin"),
-        password=os.getenv("SAGE_PASSWORD", "admin"),
+        base_url=os.getenv("SAGE_X3_URL", ""),
+        username=os.getenv("SAGE_USER", ""),
+        password=os.getenv("SAGE_PASSWORD", ""),
         timeout=int(os.getenv("SAGE_TIMEOUT", "60")),
     )
-    service = GenericSoapService(client, pool=os.getenv("SAGE_POOL", "PWS"))
+    service = GenericSoapService(client, pool=os.getenv("SAGE_POOL", ""))
     print("WSDL charge, service pret.")
 
     # ------------------------------------------------------------------

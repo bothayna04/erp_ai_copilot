@@ -38,7 +38,7 @@ logging.basicConfig(level=logging.ERROR, format="%(levelname)s %(message)s")
 
 from app.infrastructure.soap.sage_soap_client import SageX3SoapClient
 
-POOL = os.getenv("SAGE_POOL", "PWS")
+POOL = os.getenv("SAGE_POOL", "")
 PUBLIC_NAME = "WSST"
 
 # Articles reellement presents dans SEED (verifies via WSART)

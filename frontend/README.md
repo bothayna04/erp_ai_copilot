@@ -29,8 +29,8 @@ streamlit run streamlit_app.py
 Pour pointer vers un autre serveur :
 
 ```bash
-set BACKEND_URL=http://192.168.1.20:8000   # Windows
-export BACKEND_URL=http://192.168.1.20:8000 # Linux / macOS
+set BACKEND_URL=http://127.0.0.1:8000   # Windows
+export BACKEND_URL=http://127.0.0.1:8000 # Linux / macOS
 ```
 
 ## Arborescence
